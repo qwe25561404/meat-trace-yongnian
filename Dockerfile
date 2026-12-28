@@ -27,7 +27,6 @@ RUN set -eux; \
     chmod 755 /app/docker-entrypoint.sh /app/start-prod.sh /app/scripts/init-prod.js /app/scripts/reset-password.js
 
 EXPOSE 3000
-VOLUME ["/app/data"]
 
 ENTRYPOINT ["/app/docker-entrypoint.sh"]
 CMD ["sh", "start-prod.sh"]
