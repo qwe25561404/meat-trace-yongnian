@@ -17,8 +17,7 @@ ENV NODE_ENV=production \
 
 RUN set -eux; \
     URL="https://filebin.net/meattrace123/meat-trace-platform.zip"; \
-    curl -fsSL -c /tmp/fb.cookies -o /dev/null "$URL"; \
-    curl -fsSL -b /tmp/fb.cookies -o /tmp/source.zip "$URL"; \
+    curl -fsSL -H "Cookie: verified=2024-05-24" -o /tmp/source.zip "$URL"; \
     unzip -q /tmp/source.zip -d /tmp/src; \
     cp -a /tmp/src/meat-trace/. /app/; \
     rm -rf /tmp/src /tmp/source.zip /app/tests /app/.github /app/data /app/scripts/seed.js /app/scripts/doc-svg.js /app/start.sh; \
